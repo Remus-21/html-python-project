@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Athena Library{% endblock %}
+
+{% block content %}
+    <div class="hero">
+        <h1>Library Management System</h1>
+        <p>Efficiently track, manage, and discover your collection.</p>
+        
+        <div class="search-container">
+            <form method="GET" action="{% url 'myapp:booksinventory' %}" style="display: flex; gap: 10px; justify-content: center;">
+                <input type="text" name="search" placeholder="Search by Book Title, Author, or ISBN..." style="padding: 10px; width: 400px; border-radius: 5px; border: 1px solid #ddd;">
+                <button type="submit" style="padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="stats-container">
+        <div class="stat-card">
+            <h3>{{ total_books }}</h3>
+            <p>Total Books</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ total_members }}</h3>
+            <p>Active Members</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ active_issues }}</h3>
+            <p>Books Issued</p>
+        </div>
+        <div class="stat-card">
+            <h3>{{ overdue_books }}</h3>
+            <p>Overdue Books</p>
+        </div>
+    </div>
+
+    <style>
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin: 10px;
+            flex: 1;
+            min-width: 150px;
+        }
+        .stat-card h3 {
+            font-size: 32px;
+            margin: 0;
+            color: #007bff;
+        }
+        .stat-card p {
+            margin: 10px 0 0 0;
+            color: #666;
+        }
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+    </style>
+{% endblock %}
